@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Hockey Orion | Formando Campeones</title>
+    <link rel="icon" type="image/avif" href="img/logo.avif">
+    <link rel="shortcut icon" href="img/logo.avif">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .section-spacing {
+            padding: 6rem 0;
+        }
+        
+        .card-spacing {
+            padding: 3rem;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            border-color: rgba(102, 126, 234, 0.2);
+        }
+        
+        .image-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            transition: transform 0.6s ease;
+        }
+        
+        .image-container.player img {
+            object-position: center 30%;
+        }
+        
+        .image-container.coach img {
+            object-position: center 25%;
+        }
+        
+        .image-container:hover img {
+            transform: scale(1.05);
+        }
+        
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        .animate-slide-up {
+            animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(50px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 0.5rem 0;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .icon-geometric {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.75rem;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .icon-geometric:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: rotate(5deg);
+        }
+        
+        .grid-spacing {
+            gap: 2rem;
+        }
+        
+        .section-padding {
+            padding: 4rem 0;
+        }
+        
+        .text-spacing {
+            letter-spacing: -0.02em;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 scroll-smooth">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <img src="img/logo.avif" alt="Club Hockey Orion" class="h-12 w-auto">
+                    <span class="text-xl font-bold text-gradient">Club Hockey Orion</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="nav-link text-gray-700 hover:text-purple-600">Inicio</a>
+                    <a href="#nosotros" class="nav-link text-gray-700 hover:text-purple-600">Nosotros</a>
+                    <a href="#categorias" class="nav-link text-gray-700 hover:text-purple-600">Categorías</a>
+                    <a href="#jugadores" class="nav-link text-gray-700 hover:text-purple-600">Jugadores</a>
+                    <a href="#galeria" class="nav-link text-gray-700 hover:text-purple-600">Galería</a>
+                    <a href="#entrenadores" class="nav-link text-gray-700 hover:text-purple-600">Entrenadores</a>
+                    <a href="#patrocinadores" class="nav-link text-gray-700 hover:text-purple-600">Patrocinadores</a>
+                    <a href="#contacto" class="nav-link text-gray-700 hover:text-purple-600">Contacto</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-6 py-4 space-y-3">
+                <a href="#inicio" class="block text-gray-700 hover:text-purple-600">Inicio</a>
+                <a href="#nosotros" class="block text-gray-700 hover:text-purple-600">Nosotros</a>
+                <a href="#categorias" class="block text-gray-700 hover:text-purple-600">Categorías</a>
+                <a href="#jugadores" class="block text-gray-700 hover:text-purple-600">Jugadores</a>
+                <a href="#galeria" class="block text-gray-700 hover:text-purple-600">Galería</a>
+                <a href="#entrenadores" class="block text-gray-700 hover:text-purple-600">Entrenadores</a>
+                <a href="#patrocinadores" class="block text-gray-700 hover:text-purple-600">Patrocinadores</a>
+                <a href="#contacto" class="block text-gray-700 hover:text-purple-600">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-gradient text-white">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center min-h-[90vh] py-12">
+                <div class="space-y-8 animate-fade-in">
+                    <div class="space-y-6">
+                    <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-spacing leading-tight">
+                        Formando
+                        <span class="block text-white font-black">Campeones</span>
+                    </h1>
+                    <p class="text-lg md:text-xl lg:text-2xl text-purple-100 text-spacing leading-relaxed max-w-lg">
+                        Desarrollamos deportistas íntegros a través del Hockey SP, promoviendo el trabajo en equipo, la disciplina y el esfuerzo como pilares fundamentales.
+                    </p>
+                </div>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="http://wa.me/573102272629" class="inline-flex items-center justify-center bg-white text-purple-700 px-8 py-4 rounded-full font-semibold hover:bg-purple-50 transition-all duration-300 transform hover:scale-105">
+                            <i class="fab fa-whatsapp mr-2"></i>
+                            Contáctanos
+                        </a>
+                        <a id="videoBtn" class="inline-flex items-center justify-center border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-purple-700 transition-all duration-300 transform hover:scale-105">
+                            <i class="fas fa-play-circle mr-2"></i>
+                            Conoce Más
+                        </a>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="image-container h-[60vh] lg:h-[70vh]">
+                        <img src="img/e8d87c_5fe93db856384d88adf735a6db322f02~mv2.avif" alt="Hockey Orion" class="rounded-2xl shadow-2xl">
+                        <div class="absolute inset-0 bg-gradient-to-t from-purple-900/20 to-transparent rounded-2xl"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="nosotros" class="section-spacing bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl lg:text-5xl font-bold text-gradient mb-6 text-spacing">Sobre Nosotros</h2>
+                <p class="text-gray-600 text-xl max-w-3xl mx-auto text-spacing">Más de una década formando deportistas y personas de bien</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 mb-20">
+                <div class="card-hover bg-gradient-to-br from-purple-50 to-indigo-50 p-12 rounded-2xl">
+                    <div class="icon-geometric mb-6">
+                        <i class="fas fa-bullseye text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-6 text-spacing">Misión</h3>
+                    <p class="text-gray-700 text-lg leading-relaxed text-spacing">
+                        Formar deportistas íntegros a través del hockey, promoviendo el trabajo en equipo, la disciplina y el esfuerzo como pilares fundamentales para su desarrollo personal y deportivo. Como club dirigido por padres de familia, buscamos crear un ambiente seguro, motivador y de compañerismo.
+                    </p>
+                </div>
+                
+                <div class="card-hover bg-gradient-to-br from-indigo-50 to-purple-50 p-12 rounded-2xl">
+                    <div class="icon-geometric mb-6">
+                        <i class="fas fa-eye text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-6 text-spacing">Visión</h3>
+                    <p class="text-gray-700 text-lg leading-relaxed text-spacing">
+                        Ser un club de referencia en la formación deportiva y personal de niños y jóvenes, fomentando una comunidad unida de familias comprometidas con su desarrollo. Aspiramos a ser reconocidos por nuestro impacto positivo, brindando herramientas que les ayuden a enfrentar desafíos.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="bg-gradient-to-r from-purple-100 via-indigo-50 to-purple-100 p-16 rounded-3xl">
+                <h3 class="text-3xl font-bold mb-8 text-center text-spacing">Nuestra Historia</h3>
+                <p class="text-gray-700 text-xl leading-relaxed text-center max-w-5xl mx-auto text-spacing">
+                    El Club De Hockey Orion se crea el 20 de noviembre de 2015, por iniciativa de la señora Elsy Gómez Delgado y su hija Carolina Escobar Gómez, quienes con un grupo de padres conforman El Club De Hockey Orion. Carolina, exintegrante de la Selección Colombia Hockey sobre S.P. categoría Damas, quien jugó en la Selección de Hockey de España. Iniciando con 11 jugadores y teniendo como motivación el fomento del deporte Hockey SP, el respeto y el cultivo de los valores humanos.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categorias" class="section-spacing bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl lg:text-5xl font-bold text-gradient mb-6 text-spacing">Categorías</h2>
+                <p class="text-gray-600 text-xl text-spacing">Ofrecemos formación para todas las edades y niveles</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card-hover bg-white rounded-2xl overflow-hidden">
+                    <div class="image-container h-64">
+                        <img src="img/categoria mini.jpg" alt="Categoría Mini" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4 text-spacing">Mini</h3>
+                        <p class="text-gray-600 text-lg text-spacing">Iniciación en el hockey para los más pequeños</p>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl overflow-hidden">
+                    <div class="image-container h-64">
+                        <img src="img/categoria preinfantil.jpg" alt="Categoría Pre-Infantil" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4 text-spacing">Pre-Infantil</h3>
+                        <p class="text-gray-600 text-lg text-spacing">Desarrollo de habilidades básicas y valores</p>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl overflow-hidden">
+                    <div class="image-container h-64">
+                        <img src="img/categoria cadetes.jpg" alt="Categoría Cadetes" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4 text-spacing">Cadetes</h3>
+                        <p class="text-gray-600 text-lg text-spacing">Formación técnica y táctica intermedia</p>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl overflow-hidden">
+                    <div class="image-container h-64">
+                        <img src="img/Categoria sub 19 varones.jpg" alt="Categoría Sub-19 Varones" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4 text-spacing">Sub-19 Varones</h3>
+                        <p class="text-gray-600 text-lg text-spacing">Alto rendimiento y preparación competitiva</p>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl overflow-hidden">
+                    <div class="image-container h-64">
+                        <img src="img/categoria abierta damas.jpg" alt="Categoría Abierta Damas" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4 text-spacing">Categoría Abierta Damas</h3>
+                        <p class="text-gray-600 text-lg text-spacing">Competencia de alto nivel femenino</p>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl overflow-hidden">
+                    <div class="image-container h-64">
+                        <img src="img/categoria abierta varones.jpg" alt="Categoría Abierta Varones" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4 text-spacing">Categoría Abierta Varones</h3>
+                        <p class="text-gray-600 text-lg text-spacing">Competencia máxima nivel masculino</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="galeria" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gradient mb-4">Momentos Orion</h2>
+                <p class="text-gray-600 text-lg">Los mejores momentos de nuestro club</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card-hover rounded-2xl overflow-hidden">
+                    <div class="image-container h-80">
+                        <img src="img/momentos hockey orion1.jpg" alt="Entrenamiento" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 bg-gray-50">
+                        <h4 class="font-bold text-xl text-spacing">Entrenamiento Intenso</h4>
+                    </div>
+                </div>
+                
+                <div class="card-hover rounded-2xl overflow-hidden">
+                    <div class="image-container h-80">
+                        <img src="img/momentos hockey orion2.jpg" alt="Competencia" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 bg-gray-50">
+                        <h4 class="font-bold text-xl text-spacing">Momento de Competencia</h4>
+                    </div>
+                </div>
+                
+                <div class="card-hover rounded-2xl overflow-hidden">
+                    <div class="image-container h-80">
+                        <img src="img/momentos hockey orion3.jpg" alt="Celebración" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 bg-gray-50">
+                        <h4 class="font-bold text-xl text-spacing">Celebración en Equipo</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Players Section -->
+    <section id="jugadores" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gradient mb-4">Nuestros Entrenadores</h2>
+                <p class="text-gray-600 text-lg">El talento que representa a Club Orion</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="card-hover bg-white rounded-2xl overflow-hidden text-center">
+                    <div class="image-container player h-72">
+                        <img src="img/Juan Esteban Raigoza Zuluaga.avif" alt="Juan Esteban Raigoza" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg text-spacing">Juan Esteban Raigoza Zuluaga</h4>
+                        <p class="text-gray-600 text-spacing">Entrenador Técnico De Jugadores</p>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl overflow-hidden text-center">
+                    <div class="image-container player h-72">
+                        <img src="img/Juan José Guzman.avif" alt="Juan José Guzmán" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg text-spacing">Juan José Guzmán</h4>
+                        <p class="text-gray-600 text-spacing">Entrenador Técnico De Jugadores</p>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl overflow-hidden text-center">
+                    <div class="image-container player h-72">
+                        <img src="img/Juan José Serna Borja.avif" alt="Juan José Serna" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg text-spacing">Juan José Serna Borja</h4>
+                        <p class="text-gray-600 text-spacing">Entrenador Técnico De Categorías Menores</p>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl overflow-hidden text-center">
+                    <div class="image-container player h-72">
+                        <img src="img/Tomas Daniel Posada Tejada.avif" alt="Tomás Posada" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg text-spacing">Tomas Daniel Posada Tejada</h4>
+                        <p class="text-gray-600 text-spacing">Entrenador Técnico De Arqueros, entrenador fisico y fisioterapeuta</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sponsors Section -->
+    <section id="patrocinadores" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gradient mb-4">Nuestros Patrocinadores</h2>
+                <p class="text-gray-600 text-lg">Gracias a quienes hacen posible nuestro sueño</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 items-center">
+                <div class="flex justify-center">
+                    <img src="img/patrocinador1.avif" alt="Patrocinador 1" class="h-16 w-auto object-contain transition duration-300 hover:scale-110">
+                </div>
+                <div class="flex justify-center">
+                    <img src="img/patrocinador2.avif" alt="Patrocinador 2" class="h-16 w-auto object-contain transition duration-300 hover:scale-110">
+                </div>
+                <div class="flex justify-center">
+                    <img src="img/patrocinador3.avif" alt="Patrocinador 3" class="h-16 w-auto object-contain transition duration-300 hover:scale-110">
+                </div>
+                <div class="flex justify-center">
+                    <img src="img/patrocinador4.avif" alt="Patrocinador 4" class="h-16 w-auto object-contain transition duration-300 hover:scale-110">
+                </div>
+                <div class="flex justify-center">
+                    <img src="img/patrocinador 5.avif" alt="Patrocinador 5" class="h-16 w-auto object-contain transition duration-300 hover:scale-110">
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <p class="text-gray-600 mb-4">¿Quieres ser patrocinador de Club Hockey Orion?</p>
+                <a href="mailto:cluborion2024@gmail.com?subject=informacion%20patrocinio" class="bg-purple-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-purple-700 transition duration-300">
+                    Contáctanos para Patrocinio
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gradient mb-4">Contacto</h2>
+                <p class="text-gray-600 text-lg">Únete a nuestra familia Orion</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-gray-50 p-8 rounded-xl">
+                        <h3 class="text-xl font-bold mb-6">Información de Contacto</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-4">
+                                <div class="bg-purple-100 w-12 h-12 rounded-full flex items-center justify-center">
+                                    <i class="fab fa-whatsapp text-purple-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold">WhatsApp</p>
+                                    <a href="http://wa.me/573102272629" class="text-purple-600 hover:underline">+57 310 2272629</a>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-4">
+                                <div class="bg-purple-100 w-12 h-12 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-envelope text-purple-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold">Email</p>
+                                    <a href="mailto:cluborion2024@gmail.com?subject=informacion%20sobre%20el%20club" class="text-purple-600 hover:underline">cluborion2024@gmail.com</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-purple-50 to-indigo-50 p-8 rounded-xl">
+                        <h3 class="text-xl font-bold mb-6">¿Listo para empezar?</h3>
+                        <p class="text-gray-700 mb-6">Contáctanos para más información sobre nuestras categorías, horarios de entrenamiento y cómo formar parte de nuestra familia Orion.</p>
+                        <div class="flex flex-col space-y-3">
+                            <a href="http://wa.me/573218129519" class="bg-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-700 transition duration-300 text-center">
+                                <i class="fab fa-whatsapp mr-2"></i> Escribir por WhatsApp
+                            </a>
+                            <a href="mailto:cluborion2024@gmail.com?subject=informacion%20sobre%20el%20club" class="border-2 border-purple-600 text-purple-600 px-6 py-3 rounded-lg font-semibold hover:bg-purple-600 hover:text-white transition duration-300 text-center">
+                                <i class="fas fa-envelope mr-2"></i> Enviar Email
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <div class="flex justify-center items-center space-x-3 mb-6">
+                    <img src="img/logo.avif" alt="Club Hockey Orion" class="h-10 w-auto">
+                    <span class="text-xl font-bold">Club Hockey Orion</span>
+                </div>
+                <p class="text-gray-400 mb-6">Formando campeones desde 2015</p>
+                <div class="flex justify-center space-x-6">
+                    <a href="http://wa.me/573102272629" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                    <a href="https://www.instagram.com/club_hockey_orion/" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="mailto:cluborion2024@gmail.com" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fas fa-envelope text-xl"></i>
+                    </a>
+                </div>
+                <div class="mt-8 pt-8 border-t border-gray-800">
+                    <p class="text-gray-400 text-sm">© 2026 Club Hockey Orion. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50 hidden p-4">
+        <div class="relative bg-black rounded-lg overflow-hidden w-full max-w-6xl mx-auto">
+            <button id="closeModal" class="absolute top-4 right-4 text-white hover:text-gray-300 text-4xl font-bold leading-none focus:outline-none z-10 bg-black bg-opacity-50 rounded-full w-12 h-12 flex items-center justify-center">
+                &times;
+            </button>
+            <div class="relative" style="padding-bottom: 56.25%; height: 0;">
+                <video id="hockeyVideo" class="absolute top-0 left-0 w-full h-full object-contain bg-black" controls>
+                    <source src="img/team orion.mp4" type="video/mp4">
+                    Tu navegador no soporta la etiqueta de video.
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Video Modal
+        const videoBtn = document.getElementById('videoBtn');
+        const videoModal = document.getElementById('videoModal');
+        const closeModal = document.getElementById('closeModal');
+        const hockeyVideo = document.getElementById('hockeyVideo');
+        
+        videoBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            videoModal.classList.remove('hidden');
+            hockeyVideo.play();
+        });
+        
+        closeModal.addEventListener('click', () => {
+            videoModal.classList.add('hidden');
+            hockeyVideo.pause();
+            hockeyVideo.currentTime = 0;
+        });
+        
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) {
+                videoModal.classList.add('hidden');
+                hockeyVideo.pause();
+                hockeyVideo.currentTime = 0;
+            }
+        });
+        
+        // Escape key to close modal
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !videoModal.classList.contains('hidden')) {
+                videoModal.classList.add('hidden');
+                hockeyVideo.pause();
+                hockeyVideo.currentTime = 0;
+            }
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking on a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
